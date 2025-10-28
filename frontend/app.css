@@ -1,0 +1,104 @@
+
+@import url('https://fonts.googleapis.com/css?family=Raleway:400,700');
+
+:root{
+  --bg-grad-a:#C7C5F4;
+  --bg-grad-b:#776BCC;
+  --card-grad-a:#5D54A4;
+  --card-grad-b:#7C78B8;
+  --ink:#0f1021;
+  --muted:#6c6aa8;
+  --line:#D1D1D4;
+  --accent:#6A679E;
+  --white:#fff;
+  --shadow: 0px 0px 24px #5C5696;
+  --radius: 26px;
+  --control-h: 44px; /* unified control height */
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; font-family: Raleway, sans-serif; }
+html,body{ height:100%; }
+body{ background: linear-gradient(90deg, var(--bg-grad-a), var(--bg-grad-b)); color: var(--ink); }
+
+.container{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+
+/* ===== Card Screen ===== */
+.screen{
+  position:relative;
+  width: 420px;
+  height: 640px;
+  background: linear-gradient(90deg, var(--card-grad-a), var(--card-grad-b));
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.screen--board{ width: min(1080px, 94vw); height: auto; padding-bottom: 16px; }
+.screen__content{ position:relative; z-index:1; height:100%; }
+.screen__background{ position:absolute; inset:0; z-index:0; -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); }
+.screen__background__shape{ position:absolute; transform: rotate(45deg); }
+.screen__background__shape1{ height:520px; width:520px; background:var(--white); top:-50px; right:120px; border-radius:0 72px 0 0; }
+.screen__background__shape2{ height:220px; width:220px; background:#6C63AC; top:-172px; right:0; border-radius:32px; }
+.screen__background__shape3{ height:540px; width:190px; background: linear-gradient(270deg, #5D54A4, #6A679E); top:-24px; right:0; border-radius:32px; }
+.screen__background__shape4{ height:400px; width:200px; background:#7E7BB9; top:420px; right:50px; border-radius:60px; }
+
+/* ===== Toolbar (search + compose) ===== */
+.board-wrap{ position:relative; z-index:1; padding: 24px; }
+.board-header{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.brand{ display:flex; align-items:center; gap:10px; color:#fff; text-shadow:0 0 6px rgba(0,0,0,.08); }
+.brand i{ font-size:20px; }
+.brand__title{ font-weight:700; font-size:1.05rem; letter-spacing:.4px; }
+
+.toolbar{ display:flex; gap:10px; flex-wrap:wrap; margin:8px 0 14px; align-items:center; }
+.toolbar .search{ flex:1 1 220px; position:relative; height: var(--control-h); }
+.toolbar .search input{
+  height: 100%; width:100%;
+  padding: 0 14px 0 42px;
+  border-radius: 12px; border:1px solid #d7d5ff; outline:none;
+}
+.toolbar .search i{
+  position:absolute; left:12px; top:0;
+  height: 100%; display:flex; align-items:center;
+  font-size:16px; color:#7a77b8;
+}
+/* Compose button height aligned with input */
+.btn{ background:#fff; padding: 0 16px; height: var(--control-h); border-radius:14px; border:1px solid #D4D3E8; font-weight:700; color:#4C489D; box-shadow:0 2px 2px #5C5696; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+.btn:hover{ border-color: var(--accent); }
+.btn i{ font-size:16px; }
+
+/* ===== Table ===== */
+.table-card{ background: rgba(255,255,255,.92); backdrop-filter: blur(2px); border-radius:16px; border:1px solid #E3E2FF; overflow:hidden; }
+.table{ width:100%; border-collapse: collapse; font-size:.98rem; }
+.table th, .table td{ padding: 14px 16px; border-bottom:1px solid #ECEBFF; text-align:left; }
+.table th{ background:#F8F7FF; color:#3a3970; }
+.table tr:hover td{ background:#FBFAFF; }
+.table .num{ width:72px; color:#6c69a7; }
+.table .date, .table .views{ white-space:nowrap; color:#6c69a7; }
+
+.pagination{ display:flex; justify-content:center; gap:8px; padding: 16px; background:#F8F7FF; }
+.page{ display:inline-flex; min-width:36px; justify-content:center; align-items:center; padding:8px 12px; border:1px solid #E3E2FF; border-radius: 10px; background:#fff; text-decoration:none; color:#4C489D; }
+.page[aria-current="page"]{ background:#6C63AC; color:#fff; border-color: transparent; }
+
+/* ===== Modal (CSS-only :target) ===== */
+.modal{ position: fixed; inset: 0; display: none; place-items: center; padding: 24px; z-index: 20; }
+.modal__backdrop{ position:absolute; inset:0; background: rgba(2,6,23,.45); }
+.modal__dialog{ position: relative; width: min(720px, 92vw); background: rgba(255,255,255,.98); backdrop-filter: blur(2px); border:1px solid #E3E2FF; border-radius: 16px; box-shadow: 0 10px 30px rgba(5,8,30,.25); overflow: hidden; }
+.modal__header{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding: 14px 16px; background:#F8F7FF; border-bottom:1px solid #ECEBFF; }
+.modal__title{ margin:0; font-size:1.05rem; color:#3a3970; }
+.modal__close{ display:inline-flex; align-items:center; justify-content:center; width: 36px; height: 36px; border-radius: 10px; text-decoration:none; color:#4C489D; border:1px solid #E3E2FF; background:#fff; }
+.modal__close:hover{ border-color: var(--accent); }
+.modal__body{ padding: 16px; }
+.modal__footer{ display:flex; justify-content:flex-end; gap:8px; padding: 12px 16px; border-top:1px solid #ECEBFF; background:#F8F7FF; }
+
+/* Reuse login field styles in modal */
+.login__field{ padding: 12px 0; position:relative; }
+.login__icon{ position:absolute; top: 20px; color:#7875B5; }
+.login__input{ border:none; border-bottom:2px solid var(--line); background:none; padding:10px; padding-left: 26px; font-weight:700; width: 100%; color:#111; transition:.2s; }
+.login__input:focus,.login__input:hover{ outline:none; border-bottom-color: var(--accent); }
+.textarea{ width:100%; min-height: 140px; padding:12px 14px; border-radius: 12px; border:1px solid #E3E2FF; outline:none; background:#fff; font:inherit; color:inherit; }
+.textarea:focus{ border-color: var(--accent); box-shadow: 0 0 0 2px rgba(106,103,158,.15); }
+
+#composeModal:target{ display: grid; }
+
+/* ===== Social tag ===== */
+.social-login{ position:absolute; bottom:0; right:0; width:180px; height:140px; text-align:center; color:#fff; }
+.social-login h3{ font-weight:700; letter-spacing:.3px; text-shadow:0 0 8px #7875B5; }

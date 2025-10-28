@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>회원가입 | Hacking Study</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="container">
+    <div class="screen">
+      <div class="screen__content">
+        <form class="form" action="signup.php" method="post" novalidate>
+          <h1 class="form__title">회원가입</h1>
+          
+          <div class="form__row">
+            <div class="login__field">
+              <i class="login__icon fas fa-user"></i>
+              <input class="login__input" type="text" name="username" placeholder="아이디" required>
+            </div>
+            <div class="login__field">
+              <i class="login__icon fas fa-id-card"></i>
+              <input class="login__input" type="text" name="name" placeholder="이름" required>
+            </div>
+          </div>
+
+          <div class="login__field">
+            <i class="login__icon fas fa-envelope"></i>
+            <input class="login__input" type="email" name="email" placeholder="이메일" required>
+          </div>
+
+          <div class="form__row">
+            <div class="login__field">
+              <i class="login__icon fas fa-lock"></i>
+              <input class="login__input" type="password" name="password" placeholder="비밀번호" minlength="8" required>
+            </div>
+            <div class="login__field">
+              <i class="login__icon fas fa-lock"></i>
+              <input class="login__input" type="password" name="password2" placeholder="비밀번호 확인" minlength="8" required>
+            </div>
+          </div>
+
+          <button class="login__submit" type="submit" formaction="signup.php" formmethod="post">
+            <span class="button__text">회원가입</span>
+            <i class="button__icon fas fa-chevron-right"></i>
+          </button>
+
+          <div class="form__meta">
+            <a class="pill-link" href="login.html" title="로그인으로 돌아가기"><i class="fas fa-arrow-left"></i> 로그인으로 돌아가기</a>
+          </div>
+        </form>
+
+        <div class="social-login">
+          <h3>Hacking Study</h3>
+        </div>
+      </div>
+
+      <div class="screen__background">
+        <span class="screen__background__shape screen__background__shape4"></span>
+        <span class="screen__background__shape screen__background__shape3"></span>    
+        <span class="screen__background__shape screen__background__shape2"></span>
+        <span class="screen__background__shape screen__background__shape1"></span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

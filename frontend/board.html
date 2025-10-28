@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>게시판 | Hacking Study</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- Compose Modal -->
+  <div id="composeModal" class="modal" aria-hidden="true">
+    <a class="modal__backdrop" href="#" aria-label="닫기"></a>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="composeTitle">
+      <div class="modal__header">
+        <h2 id="composeTitle" class="modal__title">새 글 작성</h2>
+        <a class="modal__close" href="#" aria-label="닫기"><i class="fas fa-times"></i></a>
+      </div>
+      <div class="modal__body">
+        <div class="login__field">
+          <i class="login__icon fas fa-heading"></i>
+          <input class="login__input" type="text" placeholder="제목">
+        </div>
+        <div class="login__field">
+          <i class="login__icon fas fa-user"></i>
+          <input class="login__input" type="text" placeholder="작성자">
+        </div>
+        <div class="login__field">
+          <i class="login__icon fas fa-align-left"></i>
+          <textarea class="textarea" placeholder="내용을 입력하세요"></textarea>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <a class="btn" href="#"><i class="fas fa-save"></i> 등록</a>
+        <a class="btn" href="#"><i class="fas fa-times"></i> 취소</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="screen screen--board">
+      <div class="screen__content">
+        <div class="board-wrap">
+          <div class="board-header">
+            <div class="brand">
+              <i class="fas fa-user-shield" aria-hidden="true"></i>
+              <div class="brand__title">Hacking Study Board</div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <input type="search" placeholder="검색어를 입력하세요 (데모)">
+            </div>
+            <a class="btn" href="#composeModal"><i class="fas fa-pen"></i> 새 글 작성</a>
+          </div>
+
+          <div class="table-card">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th class="num">번호</th>
+                  <th>제목</th>
+                  <th>작성자</th>
+                  <th class="date">작성일</th>
+                  <th class="views">조회</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">10</td>
+                  <td>[공지] 게시판 이용 안내</td>
+                  <td>관리자</td>
+                  <td class="date">2025-10-28</td>
+                  <td class="views">1,024</td>
+                </tr>
+                <tr>
+                  <td class="num">9</td>
+                  <td>워크샵 아이디어 모음</td>
+                  <td>taeklee</td>
+                  <td class="date">2025-10-27</td>
+                  <td class="views">382</td>
+                </tr>
+                <tr>
+                  <td class="num">8</td>
+                  <td>DevOps 멘토링 회고</td>
+                  <td>silver_taek</td>
+                  <td class="date">2025-10-26</td>
+                  <td class="views">274</td>
+                </tr>
+                <tr>
+                  <td class="num">7</td>
+                  <td>리눅스마스터 2급 준비 팁</td>
+                  <td>guest01</td>
+                  <td class="date">2025-10-24</td>
+                  <td class="views">195</td>
+                </tr>
+                <tr>
+                  <td class="num">6</td>
+                  <td>카페 추천 리스트</td>
+                  <td>minji</td>
+                  <td class="date">2025-10-22</td>
+                  <td class="views">120</td>
+                </tr>
+                <tr>
+                  <td class="num">5</td>
+                  <td>정보보호 스터디 노트</td>
+                  <td>secman</td>
+                  <td class="date">2025-10-20</td>
+                  <td class="views">237</td>
+                </tr>
+                <tr>
+                  <td class="num">4</td>
+                  <td>NH 준비 일정 공유</td>
+                  <td>taek</td>
+                  <td class="date">2025-10-19</td>
+                  <td class="views">99</td>
+                </tr>
+                <tr>
+                  <td class="num">3</td>
+                  <td>취업 정보 나눔</td>
+                  <td>hwan</td>
+                  <td class="date">2025-10-17</td>
+                  <td class="views">143</td>
+                </tr>
+                <tr>
+                  <td class="num">2</td>
+                  <td>좋은 책 추천 받습니다</td>
+                  <td>juho</td>
+                  <td class="date">2025-10-15</td>
+                  <td class="views">88</td>
+                </tr>
+                <tr>
+                  <td class="num">1</td>
+                  <td>첫 글 테스트</td>
+                  <td>admin</td>
+                  <td class="date">2025-10-14</td>
+                  <td class="views">42</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="pagination">
+              <a class="page" href="#" aria-label="first">«</a>
+              <a class="page" href="#" aria-label="prev">‹</a>
+              <a class="page" href="#" aria-current="page">1</a>
+              <a class="page" href="#">2</a>
+              <a class="page" href="#">3</a>
+              <a class="page" href="#" aria-label="next">›</a>
+              <a class="page" href="#" aria-label="last">»</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-login">
+          <h3>Hacking Study</h3>
+        </div>
+      </div>
+
+      <div class="screen__background">
+        <span class="screen__background__shape screen__background__shape4"></span>
+        <span class="screen__background__shape screen__background__shape3"></span>    
+        <span class="screen__background__shape screen__background__shape2"></span>
+        <span class="screen__background__shape screen__background__shape1"></span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
